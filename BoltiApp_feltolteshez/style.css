@@ -1,0 +1,46 @@
+/* IceGuard bolti app – nagy gombok, kevés szöveg, világos és sötét mód */
+:root {
+  --bg: #f3f6fa; --kartya: #ffffff; --szoveg: #14202b; --halvany: #5a6b7b; --vonal: #d5dde6;
+  --fo: #0b6bcb; --fo-szoveg: #ffffff; --hiba: #c62828; --hiba-bg: #fdecea; --ok: #1e7d3a; --ok-bg: #e7f5ec;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f151b; --kartya: #1a232c; --szoveg: #e8eef4; --halvany: #9fb0c0; --vonal: #2c3a47;
+          --fo: #4a9be8; --fo-szoveg: #06121e; --hiba: #ff8a80; --hiba-bg: #3a1c1c; --ok: #7ad99a; --ok-bg: #16301f; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--szoveg);
+  font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+.fej { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; align-items: center; background: var(--fo); color: var(--fo-szoveg);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+.fej h1 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.fej .bolt { font-size: .85rem; opacity: .9; }
+.vissza { font-size: 2rem; line-height: 1; background: none; border: 0; color: inherit; padding: 0 8px 4px 0; cursor: pointer; }
+.kartya { background: var(--kartya); border: 1px solid var(--vonal); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+.kartya h2 { margin: 0; font-size: 1.05rem; }
+.nagy { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 14px 18px; border-radius: 16px;
+  border: 2px solid var(--fo); background: var(--kartya); color: var(--fo); font: inherit; font-weight: 650; text-align: left;
+  text-decoration: none; cursor: pointer; }
+.nagy.elsodleges { background: var(--fo); color: var(--fo-szoveg); justify-content: center; text-align: center; }
+.nagy.masodlagos { border-color: var(--vonal); color: var(--szoveg); }
+.nagy .ikon { font-size: 1.5rem; width: 1.6rem; text-align: center; }
+.telefon { color: var(--szoveg); }
+.szoveg { background: none; border: 0; color: var(--fo); font: inherit; text-decoration: underline; padding: 8px; cursor: pointer; }
+.segit, .kicsi { color: var(--halvany); }
+.kicsi { font-size: .85rem; }
+.mezo { display: grid; gap: 6px; font-weight: 600; }
+select, textarea, input { font: inherit; color: var(--szoveg); background: var(--bg); border: 1px solid var(--vonal); border-radius: 12px;
+  padding: 12px; width: 100%; font-weight: 400; }
+textarea { resize: vertical; min-height: 110px; }
+.valaszok { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.valaszok legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.valasz { display: flex; gap: 12px; align-items: center; min-height: 54px; padding: 10px 14px; border: 2px solid var(--vonal);
+  border-radius: 14px; cursor: pointer; }
+.valasz input { width: 22px; height: 22px; flex: none; }
+.valasz:has(input:checked) { border-color: var(--fo); }
+.hiba { color: var(--hiba); background: var(--hiba-bg); border-radius: 12px; padding: 10px 12px; margin: 0; }
+.ok { color: var(--ok); background: var(--ok-bg); border-radius: 12px; padding: 10px 12px; margin: 0; }
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.lista span { color: var(--halvany); margin-right: 6px; }
+.lepes { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; }
